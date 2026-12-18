@@ -1,0 +1,14 @@
+@let state = submission();
+@if (state.kind === stages.idle && state.error; as failure) {
+  <p [id]="errorId" role="alert">{{ problem(failure) }}</p>
+}
+@if (state.kind === stages.uncertain) {
+  <p role="alert">
+    Запись не подтверждена. Если запрос не дошёл, повторная отправка создаст операцию.
+  </p>
+  <button type="button" class="primary" (click)="retryRequested.emit()">Повторить отправку</button>
+} @else {
+  <button class="primary" [disabled]="state.kind !== stages.idle">
+    {{ state.kind === stages.sending ? 'Сохраняем…' : 'Сохранить' }}
+  </button>
+}

@@ -1,0 +1,14 @@
+.journal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .journal {
+    grid-template-columns: 1fr;
+  }
+}
+span {
+  font-size: 16px;
+}

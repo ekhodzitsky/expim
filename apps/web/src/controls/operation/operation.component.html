@@ -1,0 +1,90 @@
+<expim-dialog label="Добавить операцию" (closed)="closed.emit()">
+  <form #form [expimFocusInvalid]="error()" (submit)="submit($event)">
+    <fieldset [disabled]="!editable()">
+      <div class="switch">
+        <button type="button" [attr.aria-pressed]="!sale()" (click)="changeKind(false)">
+          Поступление
+        </button>
+        <button type="button" [attr.aria-pressed]="sale()" (click)="changeKind(true)">
+          Продажа
+        </button>
+      </div>
+      <label>
+        Дата<input
+          [name]="formFields.name.date"
+          type="date"
+          required
+          [min]="formFields.minDate"
+          [max]="formFields.maxDate"
+          [value]="fields.date"
+          [attr.aria-invalid]="invalid(formFields.name.date)"
+          [attr.aria-describedby]="invalid(formFields.name.date) ? formFields.errorId : null"
+        />
+      </label>
+      <label>
+        Товар<select
+          #productSelect
+          [name]="formFields.name.productId"
+          (change)="changeProduct(productSelect.value)"
+          required
+          [attr.aria-invalid]="invalid(formFields.name.productId)"
+          [attr.aria-describedby]="invalid(formFields.name.productId) ? formFields.errorId : null"
+        >
+          @for (item of context().products; track item.id) {
+            <option [value]="item.id" [selected]="item.id === selection().productId">
+              {{ item.name }}
+            </option>
+          }
+        </select>
+      </label>
+      @if (sale()) {
+        <label>
+          Площадка<select
+            #marketSelect
+            [name]="formFields.name.market"
+            (change)="selectMarket(marketSelect.value)"
+            required
+            [attr.aria-invalid]="invalid(formFields.name.market)"
+            [attr.aria-describedby]="invalid(formFields.name.market) ? formFields.errorId : null"
+          >
+            <option value="" [selected]="!selection().market">Выберите площадку</option>
+            @for (item of markets(); track item) {
+              <option [value]="item" [selected]="item === selection().market">{{ item }}</option>
+            }
+          </select>
+        </label>
+      }
+      <div class="pair">
+        <label>
+          Количество<input
+            [name]="formFields.name.quantity"
+            [value]="fields.quantity"
+            required
+            inputmode="numeric"
+            [pattern]="formFields.quantityPattern"
+            [attr.aria-invalid]="invalid(formFields.name.quantity)"
+            [attr.aria-describedby]="invalid(formFields.name.quantity) ? formFields.errorId : null"
+          />
+        </label>
+        <label>
+          Цена за штуку, ₽<input
+            [name]="formFields.name.price"
+            [value]="fields.price"
+            required
+            inputmode="decimal"
+            [attr.aria-invalid]="invalid(formFields.name.price)"
+            [attr.aria-describedby]="invalid(formFields.name.price) ? formFields.errorId : null"
+          />
+        </label>
+      </div>
+      @if (sale()) {
+        <expim-sale-fees
+          [amounts]="fields"
+          [error]="error()"
+          (amountChanged)="fields[$event.field] = $event.value"
+        />
+      }
+    </fieldset>
+    <expim-operation-submit [submission]="submission()" (retryRequested)="retryRequested.emit()" />
+  </form>
+</expim-dialog>

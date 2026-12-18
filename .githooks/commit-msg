@@ -1,0 +1,8 @@
+#!/bin/sh
+# Check the first line only. A body and Conventional Commits trailers are optional.
+set -eu
+subject=$(head -n 1 "$1")
+if ! printf '%s\n' "$subject" | grep -Eq '^[a-z][a-z0-9-]*(\([^)[:space:]]+\))?!?: [^[:space:]].*$'; then
+  printf '%s\n' 'EXPIM: expected type(scope): summary, e.g. fix(ledger): reject an unknown database schema' >&2
+  exit 1
+fi

@@ -1,0 +1,41 @@
+@let data = report();
+<div class="summary">
+  <expim-profit [totals]="data.totals" (opened)="opened.emit($event)" />
+  <section class="markets">
+    <div class="line">
+      <button class="link" (click)="opened.emit({ kind: detail.expenses })" aria-label="Расходы">
+        <span class="desktop">Расходы ›</span><span class="mobile">Расходы площадок ›</span>
+      </button>
+      <strong class="desktop" data-testid="expenses">{{ money(data.totals.expenses) }}</strong>
+      <span class="mobile labels">% выручки</span>
+    </div>
+    <div class="line labels desktop"><span>Площадка</span><span>Доля в выручке</span></div>
+    @for (row of data.byMarket; track row.market) {
+      <button
+        class="market"
+        (click)="opened.emit({ kind: detail.expenses, market: row.market })"
+        attr.aria-label="Расходы {{ row.market }}. {{ money(row.expenses) }}. Доля в выручке {{
+          bp(row.expenseShareBp)
+        }}"
+      >
+        <b>{{ row.market }} ›</b>
+        <span class="bar"><span [style.width.%]="width(row.expenses)"></span></span>
+        <span>{{ money(row.expenses) }}</span>
+        <b>{{ bp(row.expenseShareBp) }}</b>
+      </button>
+    }
+  </section>
+  <section class="stock line">
+    <div>
+      <button
+        class="link"
+        (click)="opened.emit({ kind: detail.stock })"
+        aria-label="Раскрыть остатки"
+      >
+        Остатки ›
+      </button>
+      <div class="muted">{{ data.asOf ? `На ${date(data.asOf)}` : 'Нет операций' }}</div>
+    </div>
+    <strong data-testid="stock">{{ money(data.stockValue) }}</strong>
+  </section>
+</div>

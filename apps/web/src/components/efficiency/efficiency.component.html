@@ -1,0 +1,44 @@
+<section>
+  <div class="line heading">
+    <h2>Эффективность</h2>
+    <div class="switch">
+      <button [attr.aria-pressed]="products()" (click)="products.set(true)">По товарам</button>
+      <button [attr.aria-pressed]="!products()" (click)="products.set(false)">По площадкам</button>
+    </div>
+  </div>
+  <table role="table" aria-label="Эффективность">
+    <thead role="rowgroup">
+      <tr role="row">
+        @for (label of labels(); track label) {
+          <th role="columnheader" scope="col">{{ label }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      @for (row of rows(); track row.id) {
+        <tr role="row">
+          <th role="rowheader" scope="row">
+            <button (click)="open(row.id)">{{ row.name }} ›</button>
+          </th>
+          @for (value of row.values; track $index) {
+            <td
+              role="cell"
+              [attr.data-label]="labels()[$index + 1]"
+              [class.loss]="value.startsWith(minus)"
+            >
+              <span class="metric-label" aria-hidden="true">{{ labels()[$index + 1] }}</span>
+              {{ value }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  <p class="muted">Раскройте строку, чтобы увидеть расчёт и продажи за выбранный период.</p>
+  @if (products() && missingShare()) {
+    <p class="muted">Доля прибыли доступна только при положительной общей прибыли.</p>
+  }
+  @if (missingMargin()) {
+    <p class="muted">Без выручки маржа и доля расходов не определены.</p>
+  }
+</section>

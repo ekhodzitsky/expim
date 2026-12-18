@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "cli": {
+    "analytics": false,
+    "cache": {
+      "enabled": false
+    }
+  },
+  "projects": {
+    "expim": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.json",
+            "index": "index.html",
+            "outputPath": "dist",
+            "styles": [
+              "src/styles/base.css",
+              "src/styles/primitives.css",
+              "src/styles/navigation.css",
+              "src/styles/layout.css",
+              "src/styles/profit.css",
+              "src/styles/profit-mobile.css",
+              "src/styles/summary.css",
+              "src/styles/form.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "deployUrl": "/assets/",
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                }
+              }
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "expim:build:development",
+            "host": "127.0.0.1",
+            "prebundle": false,
+            "proxyConfig": "proxy.conf.mjs"
+          }
+        }
+      }
+    }
+  }
+}

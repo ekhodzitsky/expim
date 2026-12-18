@@ -1,0 +1,85 @@
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wrap {
+  width: min(1312px, 91.12%);
+  margin: auto;
+}
+section,
+.picker {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+section {
+  padding: 24px 31px;
+}
+.primary {
+  padding: 10px 24px;
+  color: white;
+  background: var(--teal);
+  font-weight: bold;
+  border-radius: 8px;
+}
+.primary:hover {
+  color: white;
+  background: #00584f;
+}
+@media (min-width: 761px) {
+  .mobile {
+    display: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .desktop {
+    display: none !important;
+  }
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  section {
+    padding: 18px 19px;
+  }
+  .primary {
+    padding-inline: 16px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+  .link {
+    font-size: 17px;
+  }
+}
+.switch {
+  background: #ebf0f1;
+  display: flex;
+  border-radius: 9px;
+  padding: 3px;
+  max-width: 100%;
+}
+.switch button {
+  padding: 8px 13px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.switch [aria-pressed='true'] {
+  color: var(--teal);
+  background: white;
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  .switch {
+    font-size: 15px;
+    width: 100%;
+  }
+  .switch button {
+    padding: 9px 5px;
+    flex: 1;
+  }
+}

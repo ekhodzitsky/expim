@@ -1,0 +1,66 @@
+.profit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-row: span 2;
+  padding-block: 25px 17px;
+}
+.hero {
+  border-right: 1px solid var(--line);
+  padding-right: 25px;
+}
+.primary-kpi strong {
+  display: block;
+  font-size: clamp(36px, 3.8vw, 54px);
+  color: var(--ink);
+  margin: 3px 0 0;
+  line-height: 1.17;
+}
+.primary-kpi strong.loss {
+  color: #a53624;
+}
+.primary-kpi b {
+  font-size: 20px;
+}
+.hero .muted {
+  margin-top: 17px;
+  max-width: 275px;
+}
+.math {
+  padding-left: 32px;
+  font-size: 17px;
+}
+.math .line {
+  margin-bottom: 8px;
+}
+.math .total {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--teal);
+}
+.distribution {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin-top: 18px;
+}
+.segments {
+  display: flex;
+  height: 10px;
+  gap: 2px;
+}
+.legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 11px;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}

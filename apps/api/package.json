@@ -1,0 +1,32 @@
+{
+  "name": "@expim/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test --test-concurrency=3 'test/**/*.test.ts'",
+    "db:verify": "node --env-file-if-exists=.env tools/db.ts verify",
+    "db:backup": "node --env-file-if-exists=.env tools/db.ts backup",
+    "db:rebuild": "node --env-file-if-exists=.env tools/db.ts rebuild",
+    "db:activate-restored": "node --env-file-if-exists=.env tools/db.ts activate-restored",
+    "db:up": "node tools/local.ts",
+    "db:down": "node tools/local.ts down",
+    "bench": "node --max-old-space-size=768 tools/benchmark.ts",
+    "compare": "node --max-old-space-size=768 tools/compare.ts"
+  },
+  "dependencies": {
+    "@expim/contract": "0.1.0",
+    "@hono/node-server": "2.1.13",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2"
+  }
+}

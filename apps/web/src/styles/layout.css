@@ -1,0 +1,92 @@
+.toolbar {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 34px 0 25px;
+}
+.picker {
+  padding: 12px 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: bold;
+  font-size: 17px;
+  min-width: 204px;
+}
+main {
+  padding-bottom: 40px;
+}
+@media (max-width: 900px) {
+  nav {
+    margin-left: 4%;
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .top {
+    height: 104px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+  nav {
+    order: 3;
+    justify-content: space-between;
+    margin: 0 4px;
+    height: 46px;
+    width: 100%;
+  }
+  .toolbar {
+    margin: 10px 2px 13px;
+  }
+  .picker {
+    min-width: 0;
+    max-width: 60%;
+    padding: 11px 14px;
+    font-size: 16px;
+    align-items: center;
+  }
+}
+.entry {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+details .entry {
+  color: var(--muted);
+  margin: 7px 0;
+  background: #f3f6f7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+}
+summary {
+  cursor: pointer;
+  color: var(--teal);
+}
+summary:hover {
+  text-decoration: underline;
+}
+.entry .line,
+dialog .line {
+  margin: 6px 0;
+}
+h3 {
+  margin: 18px 0 8px;
+}
+dialog h3.line {
+  margin-top: 24px;
+}
+.journal h2 {
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .picker {
+    padding: 10px 12px;
+    gap: 8px;
+    max-width: 54%;
+  }
+  .picker span {
+    flex-shrink: 0;
+  }
+  .toolbar h1 {
+    font-size: 22px;
+  }
+}

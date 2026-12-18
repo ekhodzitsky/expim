@@ -1,0 +1,11 @@
+@let data = report();
+<h3 class="line">
+  {{ data.asOf ? `На ${date(data.asOf)}` : 'Нет операций'
+  }}<span>{{ money(data.stockValue) }}</span>
+</h3>
+@for (row of data.stock; track row.productId) {
+  <h3 class="line">
+    {{ nameOf(data, row.productId) }} · {{ row.quantity }} шт.<span>{{ money(row.value) }}</span>
+  </h3>
+  <expim-lots [lots]="row.lots" />
+}

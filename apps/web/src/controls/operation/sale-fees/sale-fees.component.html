@@ -1,0 +1,17 @@
+<b>Расходы на всю продажу</b>
+<div class="fees">
+  @for (fee of fees; track fee.field) {
+    <label>
+      {{ fee.input }}, ₽<input
+        #feeInput
+        [name]="fee.field"
+        required
+        [value]="amounts()[fee.field]"
+        (input)="amountChanged.emit({ field: fee.field, value: feeInput.value })"
+        inputmode="decimal"
+        [attr.aria-invalid]="invalid(fee.field)"
+        [attr.aria-describedby]="invalid(fee.field) ? errorId : null"
+      />
+    </label>
+  }
+</div>

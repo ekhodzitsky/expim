@@ -1,0 +1,54 @@
+header {
+  background: #102b35;
+  color: white;
+}
+.top,
+.brand,
+nav,
+.toolbar {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 76px;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 24px;
+  font-weight: bold;
+  gap: 10px;
+}
+.brand i {
+  width: 25px;
+  height: 26px;
+  border-block: 6px solid #54ebcc;
+}
+.brand i:before {
+  display: block;
+  content: '';
+  background: #54ebcc;
+  width: 17px;
+  height: 6px;
+  margin-top: 4px;
+}
+nav {
+  height: 100%;
+  margin-right: auto;
+  margin-left: 8%;
+  gap: clamp(20px, 4vw, 60px);
+}
+nav button {
+  height: 100%;
+  color: #c5d6db;
+  font-size: 17px;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+}
+nav [aria-current] {
+  color: white;
+  font-weight: bold;
+  border-color: #54ebcc;
+}
+nav button:hover {
+  color: #54ebcc;
+}

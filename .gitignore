@@ -1,0 +1,23 @@
+node_modules/
+dist/
+backups/
+*.dump
+*.db
+*.db-*
+test-results/
+playwright-report/
+.DS_Store
+.env*
+
+# Local planning and acceptance records
+/Backlog.md
+/backlog/
+
+# Local agent instructions and skills
+AGENTS.md
+/.agents/
+/.dsh/
+/.claude/
+/.codex/
+/.cursor/
+/.windsurf/

@@ -1,0 +1,63 @@
+@media (max-width: 760px) {
+  .profit {
+    display: block;
+    padding: 18px 19px;
+  }
+  .hero {
+    border: none;
+    padding: 0;
+  }
+  .primary-kpi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 0 8px;
+  }
+  .primary-kpi strong {
+    font-size: 40px;
+  }
+  .primary-kpi b {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: normal;
+  }
+  .primary-kpi span {
+    display: block;
+    font-weight: bold;
+    font-size: 19px;
+    color: var(--ink);
+  }
+  .hero .muted {
+    font-size: 15px;
+    margin-top: 0;
+  }
+  .distribution {
+    margin-top: 14px;
+  }
+  .math {
+    padding: 0;
+    font-size: 16px;
+    margin-top: 18px;
+  }
+  .math .line {
+    margin: 0 0 10px;
+  }
+  .math .line:first-child {
+    font-weight: normal;
+  }
+  .math .subtotal {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .subtotal .link {
+    font-size: 16px;
+  }
+  .math .fee {
+    padding-left: 13px;
+    font-size: 15px;
+    color: var(--muted);
+    margin: 13px 0 4px;
+  }
+}

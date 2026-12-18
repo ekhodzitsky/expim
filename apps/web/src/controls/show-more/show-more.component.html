@@ -1,0 +1,5 @@
+@if (total() > page().limit()) {
+  <button type="button" class="link" (click)="page().more()">
+    Показать ещё · {{ page().limit() }} из {{ total() }}
+  </button>
+}

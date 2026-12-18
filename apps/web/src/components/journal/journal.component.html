@@ -1,0 +1,25 @@
+@let data = report();
+<div class="journal">
+  <section>
+    <h2>Поступления</h2>
+    @for (item of page.visible(data.receipts); track item.id) {
+      <div class="entry">
+        <div class="line">
+          <b>Поступление №{{ item.id }}</b
+          >{{ date(item.date) }}
+        </div>
+        <div class="line">
+          {{ nameOf(data, item.productId) }}
+          <span>{{ item.quantity }} шт. × {{ money(item.unitCost) }}</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">Поступлений за период нет</p>
+    }
+    <expim-show-more [total]="data.receipts.length" [page]="page" />
+  </section>
+  <section>
+    <h2 class="line">Продажи <span class="muted">Прибыль</span></h2>
+    <expim-sales [report]="data" [sales]="data.sales" />
+  </section>
+</div>

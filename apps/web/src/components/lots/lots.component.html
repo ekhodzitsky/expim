@@ -1,0 +1,13 @@
+@for (item of page.visible(lots()); track item.receiptId) {
+  <div class="entry">
+    <div class="line">
+      <b>Партия №{{ item.receiptId }}</b
+      ><span>{{ date(item.date) }}</span>
+    </div>
+    <div class="line">
+      <span>{{ item.quantity }} шт. × {{ money(item.unitCost) }}</span
+      ><b>{{ money(item.value) }}</b>
+    </div>
+  </div>
+}
+<expim-show-more [total]="lots().length" [page]="page" />

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Git passes the remote name and the resolved push URL to this hook.
+set -eu
+
+deny_push() {
+  printf 'EXPIM: push blocked. %s\n' "$1" >&2
+  exit 1
+}
+
+[ "${1-}" = origin ] || deny_push 'Use origin only.'
+case ${2-} in
+  git@github.com:ekhodzitsky/expim.git|https://github.com/ekhodzitsky/expim.git) ;;
+  *) deny_push 'Unexpected destination.' ;;
+esac
+
+# Keep trailing newlines so an additional empty push URL cannot disappear.
+destinations=$(git remote get-url --push --all origin && printf '.') ||
+  deny_push 'Could not resolve origin.'
+[ "$destinations" = "$2
+." ] || deny_push 'Expected one matching push URL.'
+
+command -v gh >/dev/null || deny_push 'GitHub CLI is required.'
+metadata=$(gh api --hostname github.com repos/ekhodzitsky/expim \
+  --jq '[.full_name, .private, .visibility, .has_pages]' </dev/null) ||
+  deny_push 'Live GitHub check failed. Verify authentication and connectivity.'
+if [ "$metadata" != '["ekhodzitsky/expim",true,"private",false]' ] &&
+  [ "$metadata" != '["ekhodzitsky/expim",false,"public",false]' ]; then
+  deny_push 'Expected ekhodzitsky/expim with consistent visibility and Pages disabled.'
+fi

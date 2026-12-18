@@ -1,0 +1,71 @@
+@let report = dashboard.data;
+<header>
+  <div class="wrap top">
+    <div class="brand"><i></i>EXPIM</div>
+    <nav>
+      @for (tab of tabs; track tab) {
+        <button [attr.aria-current]="page() === tab ? 'page' : null" (click)="page.set(tab)">
+          {{ tab }}
+        </button>
+      }
+    </nav>
+    <button
+      class="primary"
+      aria-label="Добавить операцию"
+      [disabled]="!report || dashboard.loading || cmd.blocked"
+      (click)="startOperation()"
+    >
+      + <span class="desktop">Добавить операцию</span><span class="mobile">Операция</span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <h1 tabindex="-1" data-dialog-focus-fallback>
+      @if (page() === pages.overview) {
+        <span class="desktop">Результаты продаж</span><span class="mobile">Продажи</span>
+      } @else {
+        {{ page() }}
+      }
+    </h1>
+    <button class="picker" data-testid="period" (click)="panel.set(panels.period)">
+      {{ displayedPeriod() }} <span aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <expim-feedback
+    [operationOpen]="panel() === panels.operation"
+    (retryRequested)="retry()"
+    (repairRequested)="startOperation()"
+  />
+  @if (report) {
+    @if (!report.sales.length && page() !== pages.stock) {
+      <p role="status">Продаж за период нет</p>
+    }
+    @if (page() === pages.overview) {
+      <expim-overview [report]="report" (opened)="open($event)" />
+      <expim-efficiency [report]="report" (opened)="open($event)" />
+    } @else if (page() === pages.journal) {
+      <expim-journal [report]="report" />
+    } @else {
+      <section><expim-stock [report]="report" /></section>
+    }
+  }
+</main>
+@if (panel() === panels.period) {
+  <expim-period [period]="dashboard.period" (closed)="close()" (applied)="apply($event)" />
+} @else if (report) {
+  @if (panel() === panels.operation) {
+    @for (databaseId of [report.databaseId]; track databaseId) {
+      <expim-operation
+        [context]="{ databaseId, products: report.products, draft: workflow.draft() }"
+        [submission]="workflow.submission()"
+        (closed)="close()"
+        (submitted)="send($event)"
+        (retryRequested)="retry()"
+        (validationChanged)="updateValidation($event)"
+      />
+    }
+  } @else if (detail(); as openedDetail) {
+    <expim-details [report]="report" [detail]="openedDetail" (closed)="close()" />
+  }
+}

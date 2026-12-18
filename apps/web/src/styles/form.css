@@ -1,0 +1,35 @@
+form {
+  display: grid;
+  gap: 15px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 15px;
+}
+input,
+select {
+  width: 100%;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #93aab1;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  min-height: 44px;
+}
+[aria-invalid='true'] {
+  border-color: #a53624;
+}
+form .primary {
+  min-height: 44px;
+}
+form [role='alert'] {
+  padding: 10px;
+  margin: 0;
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}

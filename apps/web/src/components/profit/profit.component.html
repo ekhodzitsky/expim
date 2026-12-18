@@ -1,0 +1,61 @@
+@let t = totals();
+<section class="profit">
+  <div class="hero">
+    <button
+      class="link"
+      (click)="opened.emit({ kind: detail.profit })"
+      aria-label="Прибыль от продаж"
+    >
+      Прибыль от продаж ›
+    </button>
+    <div class="primary-kpi">
+      <strong data-testid="profit" [class.loss]="loss()"
+        >{{ loss() ? 'Убыток ' : '' }}{{ money(t.profit) }}</strong
+      >
+      <b
+        >Маржа <span>{{ bp(t.marginBp) }}</span></b
+      >
+    </div>
+    <div class="muted">Без налогов и общехозяйственных расходов</div>
+  </div>
+  @if (showDistribution()) {
+    <div class="distribution">
+      <div class="segments" aria-hidden="true">
+        @for (group of groups; track group[0]) {
+          <span [style.background]="group[2]" [style.flex-grow]="grow(t[group[0]])"></span>
+        }
+      </div>
+      <div class="legend desktop">
+        @for (group of groups; track group[0]) {
+          <span><i [style.background]="group[2]"></i>{{ group[1] }} {{ money(t[group[0]]) }}</span>
+        }
+      </div>
+    </div>
+  }
+  <div class="math">
+    <b class="line"
+      >Выручка <span data-testid="revenue">{{ money(t.revenue) }}</span></b
+    >
+    <div class="line">
+      Себестоимость <span data-testid="cost">−{{ money(t.cost) }}</span>
+    </div>
+    <div class="mobile line subtotal">
+      <button
+        class="link"
+        (click)="opened.emit({ kind: detail.expenses })"
+        aria-label="Состав расходов"
+      >
+        Расходы, в том числе ›
+      </button>
+      <b>−{{ money(t.expenses) }}</b>
+    </div>
+    @for (fee of fees; track fee.field) {
+      <div class="line fee">
+        {{ fee.label }}<span><span class="desktop">−</span>{{ money(t[fee.field]) }}</span>
+      </div>
+    }
+    <b class="desktop line total"
+      >Прибыль от продаж <span>{{ money(t.profit) }}</span></b
+    >
+  </div>
+</section>

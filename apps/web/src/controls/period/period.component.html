@@ -1,0 +1,35 @@
+<expim-dialog label="Период отчёта" (closed)="closed.emit()">
+  <form (submit)="submit($event)">
+    <label>
+      Начало периода<input
+        #start
+        type="date"
+        [min]="minDate"
+        [max]="maxDate"
+        [value]="from()"
+        (input)="from.set(start.value)"
+      />
+    </label>
+    <label>
+      Конец периода<input
+        #end
+        [attr.aria-invalid]="invalid()"
+        [attr.aria-describedby]="invalid() ? errorId : null"
+        type="date"
+        [min]="minDate"
+        [max]="maxDate"
+        [value]="to()"
+        (input)="to.set(end.value)"
+      />
+    </label>
+    @if (invalid()) {
+      <p [id]="errorId" role="alert">Конец периода раньше начала</p>
+    }
+    <div class="line">
+      <button type="button" class="link" (click)="applied.emit({ from: null, to: null })">
+        Сбросить
+      </button>
+      <button class="primary" [disabled]="invalid()">Применить</button>
+    </div>
+  </form>
+</expim-dialog>

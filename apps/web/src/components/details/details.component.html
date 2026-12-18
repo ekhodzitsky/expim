@@ -1,0 +1,35 @@
+<expim-dialog [label]="title()" [side]="true" (closed)="closed.emit()">
+  <p class="muted">{{ caption(report().period) }}</p>
+  @if (detail().kind === kinds.stock) {
+    <expim-stock [report]="report()" />
+  } @else if (totals(); as t) {
+    @if (detail().kind !== kinds.expenses) {
+      <h3 class="line">
+        Прибыль <span>{{ money(t.profit) }}</span>
+      </h3>
+      <div class="line">
+        Маржа <span>{{ bp(t.marginBp) }}</span>
+      </div>
+      <div class="line">
+        Выручка <span>{{ money(t.revenue) }}</span>
+      </div>
+      <div class="line">
+        Себестоимость <span>{{ money(t.cost) }}</span>
+      </div>
+    }
+    <h3 class="line">
+      Расходы <span>{{ money(t.expenses) }}</span>
+    </h3>
+    <div class="line">
+      Комиссии <span>{{ money(t.commission) }}</span>
+    </div>
+    <div class="line">
+      Логистика <span>{{ money(t.logistics) }}</span>
+    </div>
+    <div class="line">
+      Реклама <span>{{ money(t.ads) }}</span>
+    </div>
+    <h3>Продажи</h3>
+    <expim-sales [sales]="sales()" [report]="report()" />
+  }
+</expim-dialog>

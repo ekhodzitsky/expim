@@ -1,0 +1,53 @@
+@let report = dashboard.data;
+@if (cmd.kind === submissions.damaged) {
+  <p role="alert">
+    Данные неподтверждённой операции повреждены. Проверьте журнал перед новым вводом.
+    <button class="link" (click)="cmd.discard()">Снять отправку</button>
+  </p>
+} @else if (cmd.kind === submissions.legacy || workflow.foreign()) {
+  <p role="alert">
+    Осталась неподтверждённая операция
+    {{ cmd.kind === submissions.legacy ? 'из неизвестной базы' : 'из другой базы' }}. Повтор
+    заблокирован. Снятие очистит напоминание в этой вкладке и не изменит записи.
+    <button class="link" (click)="cmd.discard()">Снять отправку</button>
+  </p>
+} @else if (!operationOpen() && cmd.pending && report) {
+  @if (cmd.busy) {
+    <p role="status">Сохраняем…</p>
+  } @else {
+    <p role="alert">
+      Запись не подтверждена. Если запрос не дошёл, повторная отправка создаст операцию.
+      <button class="link" [disabled]="dashboard.loading" (click)="retryRequested.emit()">
+        Повторить отправку
+      </button>
+    </p>
+  }
+}
+@if (!operationOpen() && workflow.draft()) {
+  <p role="alert">
+    Операция отклонена.
+    <button class="link" [disabled]="dashboard.loading" (click)="repairRequested.emit()">
+      Исправить операцию
+    </button>
+  </p>
+}
+@if (workflow.note()) {
+  <p role="status">{{ workflow.note() }}</p>
+}
+@if (cmd.cleanupError(); as error) {
+  <p role="alert">{{ error.message }}</p>
+}
+@if (dashboard.loading) {
+  <p role="status">
+    Загружаем отчёт за период «{{ periodCaption(dashboard.period) }}».
+    @if (report) {
+      Пока показаны данные за период «{{ periodCaption(report.period) }}».
+    }
+  </p>
+}
+@if (dashboard.error) {
+  <p role="alert">
+    {{ dashboard.error }}
+    <button class="link" (click)="reload()">Обновить отчёт</button>
+  </p>
+}

@@ -1,0 +1,30 @@
+dialog {
+  border: none;
+  border-radius: 18px;
+  width: min(480px, 95vw);
+  max-width: 100%;
+  color: inherit;
+  padding: 22px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #102b3570;
+}
+.side {
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(560px, 100vw);
+  border-radius: 0;
+  margin: 0 0 0 auto;
+}
+.line {
+  margin-bottom: 18px;
+}
+button {
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eef3f4;
+}

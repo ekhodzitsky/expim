@@ -1,0 +1,21 @@
+:host {
+  display: contents;
+}
+.fees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+@media (max-width: 450px) {
+  .fees {
+    grid-template-columns: 1fr;
+  }
+  .fees label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fees input {
+    width: 45%;
+  }
+}

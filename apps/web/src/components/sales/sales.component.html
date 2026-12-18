@@ -1,0 +1,37 @@
+@for (sale of page.visible(sales()); track sale.id) {
+  <details class="entry">
+    <summary>
+      <b>Продажа №{{ sale.id }}</b> · {{ date(sale.date) }} · {{ sale.market }}
+      <div class="line">
+        <span
+          >{{ nameOf(report(), sale.productId) }} · {{ sale.quantity }} шт. ×
+          {{ money(sale.unitPrice) }}</span
+        >
+        <b [class.loss]="sale.profit.startsWith(minus)">{{ money(sale.profit) }}</b>
+      </div>
+    </summary>
+    <p class="muted">Прибыль от продаж · Маржа {{ bp(sale.marginBp) }} · SKU {{ sale.sku }}</p>
+    <div class="line">
+      Выручка <b>{{ money(sale.revenue) }}</b>
+    </div>
+    <div class="line">
+      Себестоимость FIFO <b>{{ money(sale.cost) }}</b>
+    </div>
+    <expim-lots [lots]="sale.allocations" />
+    <div class="line">
+      Комиссии <span>{{ money(sale.commission) }}</span>
+    </div>
+    <div class="line">
+      Логистика <span>{{ money(sale.logistics) }}</span>
+    </div>
+    <div class="line">
+      Реклама <span>{{ money(sale.ads) }}</span>
+    </div>
+    <div class="line">
+      Прибыль <b>{{ money(sale.profit) }}</b>
+    </div>
+  </details>
+} @empty {
+  <p class="muted">В выбранной группе нет продаж.</p>
+}
+<expim-show-more [total]="sales().length" [page]="page" />

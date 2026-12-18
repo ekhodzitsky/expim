@@ -1,0 +1,87 @@
+{
+  "name": "expim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "^26.15.0",
+    "npm": "^11.0.0"
+  },
+  "scripts": {
+    "build:contract": "npm run build --workspace @expim/contract",
+    "build": "npm run build --workspace @expim/contract && npm run build --workspace @expim/web",
+    "prestart": "npm run build:contract",
+    "start": "npm run start --workspace @expim/api",
+    "demo": "npm run build && npm run db:up && npm start",
+    "test": "npm run build:contract && node tools/cluster.ts test",
+    "e2e": "npm run build && node tools/cluster.ts e2e",
+    "check": "npm run build:contract && node tools/check-constant-comments.ts && node tools/check-links.ts && node tools/check-layout.ts && node tools/check-versions.ts && npm run check --workspaces --if-present && tsc --noEmit -p tools/config/tsconfig.json && eslint --config tools/config/eslint.config.js . && prettier --check --ignore-path tools/config/prettierignore . && npm run unused && npm run duplicates",
+    "predev": "npm run build:contract",
+    "dev": "npm run dev --workspace @expim/web",
+    "limits": "node tools/check-limits.js",
+    "db:verify": "npm run db:verify --workspace @expim/api",
+    "db:backup": "npm run db:backup --workspace @expim/api",
+    "db:rebuild": "npm run db:rebuild --workspace @expim/api",
+    "db:activate-restored": "npm run db:activate-restored --workspace @expim/api",
+    "unused": "knip --no-progress",
+    "duplicates": "jscpd --min-lines 8 --min-tokens 80 --threshold 0 --reporters threshold apps/api/src apps/api/tools apps/api/test apps/web/src packages/contract/src packages/contract/test tests/e2e tools tests/unit",
+    "bench": "node tools/cluster.ts bench",
+    "compare": "node tools/cluster.ts compare",
+    "db:up": "npm run db:up --workspace @expim/api",
+    "db:down": "npm run db:down --workspace @expim/api",
+    "extract": "node tools/check-extraction.ts",
+    "coverage": "npm run build:contract && node tools/cluster.ts coverage",
+    "links": "node tools/check-links.ts"
+  },
+  "dependencies": {
+    "@expim/contract": "0.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "eslint": "10.17.0",
+    "jscpd": "5.4.3",
+    "knip": "6.56.2",
+    "neostandard": "0.14.2",
+    "pg": "8.23.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  },
+  "packageManager": "npm@11.21.3",
+  "knip": {
+    "workspaces": {
+      ".": {
+        "entry": [
+          "tests/unit/**/*.test.ts",
+          "tests/playwright.config.ts"
+        ]
+      },
+      "apps/web": {
+        "entry": [
+          "proxy.conf.mjs"
+        ]
+      }
+    }
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "semi": false,
+    "trailingComma": "all",
+    "overrides": [
+      {
+        "files": "apps/web/**/*.component.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  }
+}

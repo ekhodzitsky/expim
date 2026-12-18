@@ -1,0 +1,19 @@
+name: expim
+services:
+  db:
+    image: postgres:19.0
+    environment:
+      POSTGRES_DB: expim
+      POSTGRES_USER: expim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run db:up first}
+    ports:
+      - '127.0.0.1:${EXPIM_PG_PORT:-55432}:5432'
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'expim', '-d', 'expim']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  data:
